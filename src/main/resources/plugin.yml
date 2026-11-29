@@ -1,8 +1,17 @@
-name: BodyStealSkin
-version: 1.0.0
-main: com.bodysteal.skin.BodyStealSkinPlugin
+name: BodySteal
+version: 1.2.0
+main: com.bodysteal.BodyStealPlugin
 api-version: '1.21'
-description: Bodysteal skin hider - paints lost limbs invisible (needs the BodyStealHide resource pack)
-authors: [L4M1MK1NG]
-depend: [BodySteal]
-softdepend: [SkinsRestorer]
+description: Lose body parts when you die. Lose them all and get caged.
+commands:
+  laps:
+    description: BodySteal command
+    usage: /laps <create|revive|parts|reset|giverevive|givesaw|givebrokensaw|recipes|help> [player]
+  recipes:
+    description: View the BodySteal recipes
+    usage: /recipes
+    aliases: [bsrecipes]
+permissions:
+  bodysteal.admin:
+    description: Use admin /laps subcommands
+    default: op
