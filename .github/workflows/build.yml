@@ -1,4 +1,4 @@
-name: Build BodyStealSkin
+name: Build BodyStealV2
 
 on:
   push:
@@ -21,5 +21,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: BodyStealSkin
+          name: BodyStealv2
           path: target/*.jar
