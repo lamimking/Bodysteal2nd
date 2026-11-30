@@ -1,15 +1,17 @@
-# Mining Fatigue level when the RIGHT arm is lost (0 = I, 2 = III, 3 = IV).
-mining-fatigue-level: 3
+# Free key from https://mineskin.org  (needed: the game only accepts skins signed through MineSkin)
+mineskin-key: ""
 
-# How many players/times the Bone Saw can be used before it breaks.
-saw-uses: 3
+# Optional: send the resource pack from here. Leave url empty if you use server.properties instead.
+resource-pack:
+  url: ""
+  sha1: ""
+  force: true
 
-# Wearing someone else's part: nausea comes back every 10 seconds...
-nausea-interval-seconds: 10
-# ...and each hit lasts 4 seconds.
-nausea-seconds: 4
+# How often (ticks) to check for limb changes. 20 = 1 second.
+check-interval: 20
 
-# How a dropped body part looks:
-#   steve = blocky Steve arm/leg texture (needs the resource pack)
-#   skin  = player head showing the owner's real skin (works for every player, no pack needed)
-part-style: steve
+# Players with no skin (offline mode, no SkinsRestorer skin) get a Steve skin automatically.
+# Put your own 64x64 PNG at plugins/BodyStealSkin/default-skin.png to use a different default.
+default-skin:
+  enabled: true
+  wait-seconds: 5     # wait this long after join so SkinsRestorer can apply a real skin first
