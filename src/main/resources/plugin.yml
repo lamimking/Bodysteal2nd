@@ -1,8 +1,8 @@
 name: BodyStealSkin
-version: 1.0.0
+version: 1.1.0
 main: com.bodysteal.skin.BodyStealSkinPlugin
 api-version: '1.21'
-description: Bodysteal skin hider - paints lost limbs invisible (needs the BodyStealHide resource pack)
+description: Bodysteal skin hider - paints lost limbs, body and head invisible (needs the BodyStealHide resource pack)
 authors: [L4M1MK1NG]
 depend: [BodySteal]
 softdepend: [SkinsRestorer]
