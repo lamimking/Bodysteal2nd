@@ -46,12 +46,14 @@ import java.util.concurrent.Executors;
 public class BodyStealSkinPlugin extends JavaPlugin implements Listener {
 
     static final int HIDDEN = 0xFFFF00FE;
-    /** slot -> {baseX, baseY, sleeveX, sleeveY}, every box is 16x16 */
+    /** slot -> {baseX, baseY, overlayX, overlayY, width, height}. Limbs 16x16, body 24x16, head 32x16. */
     static final Map<String, int[]> RECT = Map.of(
-            "RIGHT_ARM", new int[]{40, 16, 40, 32},
-            "LEFT_ARM", new int[]{32, 48, 48, 48},
-            "RIGHT_LEG", new int[]{0, 16, 0, 32},
-            "LEFT_LEG", new int[]{16, 48, 0, 48});
+            "RIGHT_ARM", new int[]{40, 16, 40, 32, 16, 16},
+            "LEFT_ARM", new int[]{32, 48, 48, 48, 16, 16},
+            "RIGHT_LEG", new int[]{0, 16, 0, 32, 16, 16},
+            "LEFT_LEG", new int[]{16, 48, 0, 48, 16, 16},
+            "TORSO", new int[]{16, 16, 16, 32, 24, 16},
+            "HEAD", new int[]{0, 0, 32, 0, 32, 16});
 
     private Plugin bodySteal;
     private Method lostM, heldM, cagedM;
@@ -172,7 +174,7 @@ public class BodyStealSkinPlugin extends JavaPlugin implements Listener {
         Set<String> lost = lost(id);
         Map<String, String> held = held(id);
         boolean caged = caged(id);
-        boolean allGone = caged || lost.size() >= 4;
+        boolean allGone = caged || lost.size() >= 6;
         String sig = allGone ? "ALL" : (lost + "|" + held);
         boolean clean = !allGone && lost.isEmpty() && held.isEmpty();
         if (sig.equals(applied.get(id))) {
@@ -401,9 +403,10 @@ public class BodyStealSkinPlugin extends JavaPlugin implements Listener {
     }
 
     private static void copy(BufferedImage src, int[] from, BufferedImage dst, int[] to) {
-        for (int i = 0; i < 2; i++) {                 // 0 = base layer, 1 = sleeve layer
+        int w = Math.min(from[4], to[4]), h = Math.min(from[5], to[5]);
+        for (int i = 0; i < 2; i++) {                 // 0 = base layer, 1 = overlay layer
             int sx = from[i * 2], sy = from[i * 2 + 1], dx = to[i * 2], dy = to[i * 2 + 1];
-            for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) dst.setRGB(dx + x, dy + y, src.getRGB(sx + x, sy + y));
+            for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) dst.setRGB(dx + x, dy + y, src.getRGB(sx + x, sy + y));
         }
     }
 
@@ -419,8 +422,8 @@ public class BodyStealSkinPlugin extends JavaPlugin implements Listener {
         for (String slot : lost) {
             int[] r = RECT.get(slot);
             if (r == null) continue;
-            fill(img, r[0], r[1], HIDDEN);
-            fill(img, r[2], r[3], 0x00000000);        // sleeve layer: plain transparent
+            fill(img, r, r[0], r[1], HIDDEN);
+            fill(img, r, r[2], r[3], 0x00000000);     // overlay layer (sleeve/jacket/hat): plain transparent
         }
         for (Map.Entry<String, String> e : held.entrySet()) {
             int[] dest = RECT.get(e.getKey());
@@ -428,14 +431,14 @@ public class BodyStealSkinPlugin extends JavaPlugin implements Listener {
             int[] srcRect = RECT.get(sp[1]);
             if (dest == null || srcRect == null) continue;
             BufferedImage owner = loadSkin(UUID.fromString(sp[0]));
-            if (owner == null) { fill(img, dest[0], dest[1], HIDDEN); fill(img, dest[2], dest[3], 0); continue; }
+            if (owner == null) { fill(img, dest, dest[0], dest[1], HIDDEN); fill(img, dest, dest[2], dest[3], 0); continue; }
             copy(owner, srcRect, img, dest);
         }
         return img;
     }
 
-    private static void fill(BufferedImage img, int x0, int y0, int argb) {
-        for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) img.setRGB(x0 + x, y0 + y, argb);
+    private static void fill(BufferedImage img, int[] r, int x0, int y0, int argb) {
+        for (int y = 0; y < r[5]; y++) for (int x = 0; x < r[4]; x++) img.setRGB(x0 + x, y0 + y, argb);
     }
 
     // ------------------------------------------------------------ MineSkin v2
