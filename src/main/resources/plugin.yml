@@ -1,8 +1,17 @@
-name: BodyStealSkin
-version: 1.1.0
-main: com.bodysteal.skin.BodyStealSkinPlugin
+name: BodySteal
+version: 1.3.0
+main: com.bodysteal.BodyStealPlugin
 api-version: '1.21'
-description: Bodysteal skin hider - paints lost limbs, body and head invisible (needs the BodyStealHide resource pack)
-authors: [L4M1MK1NG]
-depend: [BodySteal]
-softdepend: [SkinsRestorer]
+description: Lose 6 body parts (arms, legs, body, head). Saw victims can agree or refuse. Lose them all and get caged.
+commands:
+  laps:
+    description: BodySteal command
+    usage: /laps <create|revive|parts|reset|giverevive|givesaw|givebrokensaw|recipes|help> [player]
+  recipes:
+    description: View the BodySteal recipes
+    usage: /recipes
+    aliases: [bsrecipes]
+permissions:
+  bodysteal.admin:
+    description: Use admin /laps subcommands
+    default: op
